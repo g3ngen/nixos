@@ -4,18 +4,22 @@
   boot.consoleLogLevel = 0;
   boot.initrd.verbose = false;
 
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
   boot.kernel.sysctl = {
     "net.ipv4.icmp_echo_ignore_all" = 1;
-    "net.ipv4.conf.all.rp_filter" = 1;
-    "net.ipv4.conf.default.rp_filter" = 1;
-    "net.ipv4.conf.all.accept_source_route" = 0;
-    "net.ipv4.conf.default.accept_source_route" = 0;
   };
 
   fileSystems."/" = {
     device = "none";
     fsType = "tmpfs";
     options = [ "defaults" "size=2G" "mode=755" ];
+  };
+
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-label/boot";
+    fsType = "vfat";
   };
 
   fileSystems."/persist" = {
@@ -28,7 +32,7 @@
     hideMounts = true;
     directories = [
       "/var/lib/nixos"
-      "/var/lib/systemd/coredump"
+      "/var/log"
     ];
     users.user = {
       directories = [
