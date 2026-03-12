@@ -39,6 +39,10 @@
     fsType = "vfat";
   };
 
+  fileSystems."/var".neededForBoot = true;
+  fileSystems."/var/lib".neededForBoot = true;
+  fileSystems."/home".neededForBoot = true;
+
   environment.persistence."/persist" = {
     hideMounts = true;
     directories = [
