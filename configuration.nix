@@ -4,6 +4,14 @@
   boot.consoleLogLevel = 0;
   boot.initrd.verbose = false;
 
+  boot.kernel.sysctl = {
+    "net.ipv4.icmp_echo_ignore_all" = 1;
+    "net.ipv4.conf.all.rp_filter" = 1;
+    "net.ipv4.conf.default.rp_filter" = 1;
+    "net.ipv4.conf.all.accept_source_route" = 0;
+    "net.ipv4.conf.default.accept_source_route" = 0;
+  };
+
   fileSystems."/" = {
     device = "none";
     fsType = "tmpfs";
@@ -83,7 +91,6 @@
 
   programs.git.enable = false;
   networking.firewall.enable = true;
-  networking.stealth = true;
 
   system.stateVersion = "24.11";
 }
