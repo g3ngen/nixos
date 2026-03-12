@@ -16,10 +16,10 @@
     "net.ipv4.icmp_echo_ignore_all" = 1;
   };
 
-  nix-mineral = {
-    enable = true;
-    preset = "compatibility";
-  };
+  # nix-mineral = {
+  #   enable = true;
+  #   preset = "compatibility";
+  # };
 
   fileSystems."/" = {
     device = "none";
@@ -38,10 +38,6 @@
     device = "/dev/disk/by-label/boot";
     fsType = "vfat";
   };
-
-  fileSystems."/var".neededForBoot = true;
-  fileSystems."/var/lib".neededForBoot = true;
-  fileSystems."/home".neededForBoot = true;
 
   environment.persistence."/persist" = {
     hideMounts = true;
