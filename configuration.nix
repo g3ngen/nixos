@@ -1,6 +1,8 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, lib, ... }: {
+  nix-mineral.enable = true;
   boot.kernelPackages = pkgs.linuxPackages_hardened;
   boot.consoleLogLevel = 0;
+  boot.initrd.verbose = false;
 
   fileSystems."/" = {
     device = "none";
@@ -14,7 +16,49 @@
     neededForBoot = true;
   };
 
+  environment.persistence."/persist" = {
+    hideMounts = true;
+    directories = [
+      "/var/lib/nixos"
+      "/var/lib/systemd/coredump"
+    ];
+    users.user = {
+      directories = [
+        "projects"
+      ];
+    };
+  };
+
   services.journald.extraConfig = "Storage=volatile";
+
+  services.xserver.enable = true;
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.desktopManager.gnome.enable = true;
+
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+    gnome-connections
+    gnome-user-docs
+    baobab
+    epiphany
+    gnome-text-editor
+    gnome-calculator
+    gnome-calendar
+    gnome-characters
+    gnome-clocks
+    gnome-console
+    gnome-contacts
+    gnome-font-viewer
+    gnome-logs
+    gnome-maps
+    gnome-music
+    gnome-system-monitor
+    gnome-weather
+    loupe
+    nautilus
+    totem
+    yelp
+  ];
 
   users.users.user = {
     isNormalUser = true;
